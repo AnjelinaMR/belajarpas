@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BelajarPas - Kenali Cara Belajarmu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff4c2, #e5f6ff, #f0eaff);
+            color: #26324a;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+        }
+
+        header h2 {
+            background: #ffd84d;
+            padding: 12px 18px;
+            border-radius: 15px;
+        }
+
+        header p {
+            color: #68738a;
+            font-size: 15px;
+        }
+
+        main {
+            padding: 40px 8%;
+        }
+
+        .halaman {
+            display: none;
+        }
+
+        .halaman.aktif {
+            display: block;
+        }
+
+        .kotak {
+            background: white;
+            max-width: 800px;
+            margin: auto;
+            padding: 45px 35px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #39415c;
+            margin-bottom: 20px;
+        }
+
+        .ikon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .deskripsi {
+            color: #68738a;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #ff927e;
+            color: #382b39;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #ff7963;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background: #d5d9e2;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        /* BERANDA */
+
+        #beranda {
+            text-align: center;
+        }
+
+        .label-beranda {
+            display: inline-block;
+            background: #fff1a8;
+            color: #8a6500;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 15px 0 20px;
+        }
+
+        .info-beranda {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .info-beranda span {
+            background: #f0eaff;
+            color: #6850a8;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .teks-bawah {
+            color: #888;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        /* KUIS */
+
+        #halamanKuis .kotak {
+            background: linear-gradient(145deg, #ffffff, #f5f0ff);
+            border: 2px solid #eee6ff;
+        }
+
+        .info-kuis {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #7964b5;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .progress {
+            width: 100%;
+            height: 14px;
+            background: #e8ddff;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        #progressBar {
+            width: 12.5%;
+            height: 100%;
+            background: linear-gradient(90deg, #78c8f5, #b9a1f5, #ff927e);
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        #pertanyaan {
+            color: #514477;
+            font-size: 23px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        #pilihanJawaban {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .pilihan {
+            background: #f4f0ff;
+            color: #26324a;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 17px 20px;
+            text-align: left;
+            width: 100%;
+            line-height: 1.5;
+            transition: 0.2s ease;
+        }
+
+        .pilihan:hover {
+            background: #e8f6ff;
+            border-color: #78c8f5;
+            transform: translateY(-2px);
+        }
+
+        .pilihan.aktif {
+            background: #eee6ff;
+            border: 2px solid #b9a1f5;
+            color: #514477;
+        }
+
+        .aksi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tombol-kembali {
+            background: #e8f1ff;
+            color: #526b91;
+        }
+
+        .tombol-kembali:hover {
+            background: #d8eaff;
+        }
+
+        #tombolSelanjutnya {
+            background: #ff927e;
+            color: #382b39;
+        }
+
+        #tombolSelanjutnya:hover:not(:disabled) {
+            background: #ff7963;
+        }
+
+        /* FORMULIR */
+
+        #halamanForm {
+            text-align: center;
+        }
+
+        #halamanForm .kotak {
+            background: linear-gradient(145deg, #ffffff, #fff8e5);
+            border: 2px solid #fff0bd;
+        }
+
+        #halamanForm .ikon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        #halamanForm h1 {
+            color: #5d4a91;
+        }
+
+        #halamanForm .deskripsi {
+            font-size: 15px;
+        }
+
+        #formIdentitas {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #514477;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: #f8f5ff;
+            border: 2px solid #e8ddff;
+            border-radius: 14px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #b9a1f5;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(185,161,245,0.15);
+        }
+
+        #formIdentitas button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* HASIL */
+
+        #halamanHasil .kotak {
+            background: linear-gradient(145deg, #ffffff, #f5f0ff);
+            border: 2px solid #eee6ff;
+        }
+
+        .hasil-utama {
+            text-align: center;
+        }
+
+        .hasil-ikon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .hasil-utama h1 {
+            color: #5d4a91;
+            margin-bottom: 12px;
+        }
+
+        .hasil-utama p {
+            color: #68738a;
+            line-height: 1.7;
+        }
+
+        #salamHasil {
+            margin-top: 10px;
+        }
+
+        #jenisBelajar {
+            display: inline-block;
+            background: #fff1a8;
+            color: #806000;
+            padding: 12px 22px;
+            border-radius: 20px;
+            font-size: 23px;
+            margin: 20px 0 12px;
+        }
+
+        #deskripsiHasil {
+            background: #eaf7ff;
+            padding: 18px;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+
+        .kartu-hasil {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 18px;
+            background: #f0eaff;
+            border: 1px solid #e4d9ff;
+        }
+
+        .kartu-hasil h3 {
+            color: #5d4a91;
+            margin-bottom: 20px;
+        }
+
+        .skor-item {
+            margin: 15px 0;
+        }
+
+        .skor-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .skor-bar {
+            height: 13px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .skor-isi {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.7s ease;
+        }
+
+        .tips {
+            margin-top: 25px;
+            padding: 25px;
+            background: #fff8dc;
+            border: 1px solid #ffedaa;
+            border-radius: 18px;
+            line-height: 1.8;
+        }
+
+        .tips h3 {
+            color: #806000;
+            margin-bottom: 10px;
+        }
+
+        .tips ul {
+            padding-left: 20px;
+        }
+
+        .tips li {
+            margin-bottom: 8px;
+            color: #5c536c;
+        }
+
+        .hasil-aksi {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .hasil-aksi button {
+            min-width: 200px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 5%;
+            }
+
+            header p {
+                font-size: 12px;
+            }
+
+            main {
+                padding: 25px 5%;
+            }
+
+            .kotak {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            #pertanyaan {
+                font-size: 19px;
+            }
+
+            .info-kuis {
+                font-size: 12px;
+            }
+
+            .aksi {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .aksi button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌈 BelajarPas</h2>
+    <p>Kenali Cara Belajarmu</p>
+</header>
+
+<main>
+
+    <!-- HALAMAN BERANDA -->
+
+    <section id="beranda" class="halaman aktif">
+        <div class="kotak">
+
+            <div class="ikon">🌈📚✨</div>
+
+            <p class="label-beranda">
+                ✨ TEMUKAN GAYA BELAJARMU!
+            </p>
+
+            <h1>Belajar Lebih Seru dengan Caramu Sendiri!</h1>
+
+            <p class="deskripsi">
+                Setiap orang punya cara belajar yang unik.
+                Yuk, ikuti kuis singkat untuk mengenali
+                kecenderungan cara belajarmu dan temukan
+                tips belajar yang menyenangkan!
+            </p>
+
+            <div class="info-beranda">
+                <span>📝 8 Pertanyaan</span>
+                <span>⏱️ 2–3 Menit</span>
+                <span>🎁 Gratis</span>
+            </div>
+
+            <button onclick="mulaiKuis()">
+                Mulai Kuis →
+            </button>
+
+            <p class="teks-bawah">
+                Siap mengenal cara belajarmu? 💛
+            </p>
+
+        </div>
+    </section>
+
+    <!-- HALAMAN KUIS -->
+
+    <section id="halamanKuis" class="halaman">
+        <div class="kotak">
+
+            <div class="info-kuis">
+                <span id="nomorSoal">Pertanyaan 1 dari 8</span>
+                <span>📝 Kuis Belajar</span>
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <h2 id="pertanyaan"></h2>
+
+            <div id="pilihanJawaban"></div>
+
+            <div class="aksi">
+
+                <button class="tombol-kembali"
+                        id="tombolKembali"
+                        onclick="soalSebelumnya()">
+                    ← Kembali
+                </button>
+
+                <button id="tombolSelanjutnya"
+                        onclick="soalBerikutnya()"
+                        disabled>
+                    Selanjutnya →
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HALAMAN FORMULIR -->
+
+    <section id="halamanForm" class="halaman">
+        <div class="kotak">
+
+            <div class="ikon">🎉</div>
+
+            <h1>Hampir Selesai!</h1>
+
+            <p class="deskripsi">
+                Isi identitas singkat berikut untuk melihat
+                hasil kecenderungan cara belajarmu.
+            </p>
+
+            <form id="formIdentitas" onsubmit="tampilkanHasil(event)">
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text"
+                           id="nama"
+                           placeholder="Masukkan nama kamu"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input type="email"
+                           id="email"
+                           placeholder="contoh@email.com"
+                           required>
+                </div>
+
+                <button type="submit">
+                    Lihat Hasil →
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <!-- HALAMAN HASIL -->
+
+    <section id="halamanHasil" class="halaman">
+        <div class="kotak">
+
+            <div class="hasil-utama">
+
+                <div class="hasil-ikon">🏆</div>
+
+                <h1>Hasil Kuis Belajarmu!</h1>
+
+                <p id="salamHasil"></p>
+
+                <h2 id="jenisBelajar"></h2>
+
+                <p id="deskripsiHasil"></p>
+
+            </div>
+
+            <div class="kartu-hasil">
+
+                <h3>📊 Rincian Jawaban</h3>
+
+                <div class="skor-item">
+                    <div class="skor-info">
+                        <span>Visual</span>
+                        <span id="skorVisual">0</span>
+                    </div>
+                    <div class="skor-bar">
+                        <div id="barVisual" class="skor-isi"
+                             style="width: 0%; background: #78c8f5;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skor-item">
+                    <div class="skor-info">
+                        <span>Auditory</span>
+                        <span id="skorAuditory">0</span>
+                    </div>
+                    <div class="skor-bar">
+                        <div id="barAuditory" class="skor-isi"
+                             style="width: 0%; background: #b9a1f5;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skor-item">
+                    <div class="skor-info">
+                        <span>Kinesthetic</span>
+                        <span id="skorKinesthetic">0</span>
+                    </div>
+                    <div class="skor-bar">
+                        <div id="barKinesthetic" class="skor-isi"
+                             style="width: 0%; background: #ff927e;">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="tips">
+                <h3>💡 Tips Belajar untukmu</h3>
+                <ul id="daftarTips"></ul>
+            </div>
+
+            <div class="hasil-aksi">
+                <button onclick="ulangKuis()">
+                    🔄 Ulangi Kuis
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<script>
+
+    // DATA PERTANYAAN BARU
+
+    const daftarSoal = [
+
+        {
+            pertanyaan: "Kamu mendapat tugas membuat sebuah proyek tentang lingkungan. Apa yang pertama kali ingin kamu lakukan?",
+            pilihan: [
+                "Mengumpulkan foto, ilustrasi, dan referensi visual.",
+                "Bertukar ide dan berdiskusi dengan teman.",
+                "Mengamati lingkungan dan melakukan percobaan langsung."
+            ]
+        },
+
+        {
+            pertanyaan: "Bayangkan kamu sedang berada di sebuah museum yang belum pernah dikunjungi. Hal apa yang paling menarik perhatianmu?",
+            pilihan: [
+                "Melihat koleksi, gambar, dan informasi yang dipajang.",
+                "Mendengarkan cerita pemandu museum.",
+                "Mencoba wahana atau aktivitas interaktif."
+            ]
+        },
+
+        {
+            pertanyaan: "Kamu ingin membuat sebuah resep makanan baru. Bagaimana kamu memulainya?",
+            pilihan: [
+                "Mencari resep yang dilengkapi foto setiap langkah.",
+                "Mengikuti penjelasan seseorang yang sudah berpengalaman.",
+                "Langsung mencoba membuatnya sendiri."
+            ]
+        },
+
+        {
+            pertanyaan: "Temanmu sedang menjelaskan sebuah ide yang cukup rumit. Apa yang akan kamu lakukan agar lebih mudah memahaminya?",
+            pilihan: [
+                "Meminta dibuatkan sketsa atau gambaran idenya.",
+                "Meminta teman menjelaskan kembali dengan kata-kata sederhana.",
+                "Meminta contoh penerapan ide tersebut secara langsung."
+            ]
+        },
+
+        {
+            pertanyaan: "Kamu mengikuti kegiatan membuat kerajinan tangan. Bagian mana yang paling membantumu memahami prosesnya?",
+            pilihan: [
+                "Melihat contoh hasil kerajinan.",
+                "Mendengarkan instruksi dari pembimbing.",
+                "Memegang bahan dan mencoba membuatnya."
+            ]
+        },
+
+        {
+            pertanyaan: "Kamu harus mengingat banyak informasi untuk sebuah kegiatan. Strategi apa yang akan kamu pilih?",
+            pilihan: [
+                "Menyusun informasi menjadi peta konsep.",
+                "Membicarakan kembali informasi tersebut.",
+                "Menggunakan informasi tersebut dalam simulasi."
+            ]
+        },
+
+        {
+            pertanyaan: "Ketika menghadapi masalah pada sebuah perangkat elektronik, apa yang paling ingin kamu lakukan?",
+            pilihan: [
+                "Melihat diagram atau gambar bagian perangkat.",
+                "Bertanya kepada seseorang untuk mendapatkan penjelasan.",
+                "Memeriksa dan mencoba memahami perangkat secara langsung."
+            ]
+        },
+
+        {
+            pertanyaan: "Jika kamu diberi kesempatan mengikuti kelas pilihan selama satu hari, kelas mana yang paling menarik?",
+            pilihan: [
+                "Kelas desain poster dan ilustrasi.",
+                "Kelas komunikasi dan diskusi kreatif.",
+                "Kelas eksperimen dan praktik membuat sesuatu."
+            ]
+        }
+
+    ];
+
+
+    // VARIABEL KUIS
+
+    let nomorSoalAktif = 0;
+
+    let jawabanPengguna = Array(daftarSoal.length).fill(null);
+
+
+    // PINDAH HALAMAN
+
+    function pindahHalaman(idHalaman) {
+
+        document.querySelectorAll(".halaman").forEach(function(halaman) {
+            halaman.classList.remove("aktif");
+        });
+
+        document.getElementById(idHalaman).classList.add("aktif");
+
+        window.scrollTo(0, 0);
+
+    }
+
+
+    // MEMULAI KUIS
+
+    function mulaiKuis() {
+
+        nomorSoalAktif = 0;
+
+        jawabanPengguna = Array(daftarSoal.length).fill(null);
+
+        tampilkanSoal();
+
+        pindahHalaman("halamanKuis");
+
+    }
+
+
+    // MENAMPILKAN SOAL
+
+    function tampilkanSoal() {
+
+        const soal = daftarSoal[nomorSoalAktif];
+
+        document.getElementById("nomorSoal").textContent =
+            "Pertanyaan " + (nomorSoalAktif + 1) + " dari " + daftarSoal.length;
+
+        document.getElementById("pertanyaan").textContent =
+            soal.pertanyaan;
+
+        document.getElementById("progressBar").style.width =
+            ((nomorSoalAktif + 1) / daftarSoal.length * 100) + "%";
+
+        const tempatPilihan = document.getElementById("pilihanJawaban");
+
+        tempatPilihan.innerHTML = "";
+
+        soal.pilihan.forEach(function(teks, index) {
+
+            const tombol = document.createElement("button");
+
+            tombol.type = "button";
+            tombol.className = "pilihan";
+
+            tombol.textContent =
+                String.fromCharCode(65 + index) + ". " + teks;
+
+            tombol.onclick = function() {
+                pilihJawaban(index);
+            };
+
+            tempatPilihan.appendChild(tombol);
+
+        });
+
+        if (jawabanPengguna[nomorSoalAktif] !== null) {
+
+            pilihJawaban(jawabanPengguna[nomorSoalAktif]);
+
+        } else {
+
+            document.getElementById("tombolSelanjutnya").disabled = true;
+
+        }
+
+        document.getElementById("tombolKembali").style.visibility =
+            nomorSoalAktif === 0 ? "hidden" : "visible";
+
+        document.getElementById("tombolSelanjutnya").textContent =
+            nomorSoalAktif === daftarSoal.length - 1
+                ? "Selesai ✓"
+                : "Selanjutnya →";
+
+    }
+
+
+    // MEMILIH JAWABAN
+
+    function pilihJawaban(nomor) {
+
+        jawabanPengguna[nomorSoalAktif] = nomor;
+
+        const pilihan = document.querySelectorAll(".pilihan");
+
+        pilihan.forEach(function(tombol) {
+            tombol.classList.remove("aktif");
+        });
+
+        pilihan[nomor].classList.add("aktif");
+
+        document.getElementById("tombolSelanjutnya").disabled = false;
+
+    }
+
+
+    // SOAL BERIKUTNYA
+
+    function soalBerikutnya() {
+
+        if (jawabanPengguna[nomorSoalAktif] === null) {
+
+            alert("Silakan pilih jawaban terlebih dahulu!");
+            return;
+
+        }
+
+        if (nomorSoalAktif < daftarSoal.length - 1) {
+
+            nomorSoalAktif++;
+
+            tampilkanSoal();
+
+        } else {
+
+            pindahHalaman("halamanForm");
+
+        }
+
+    }
+
+
+    // SOAL SEBELUMNYA
+
+    function soalSebelumnya() {
+
+        if (nomorSoalAktif > 0) {
+
+            nomorSoalAktif--;
+
+            tampilkanSoal();
+
+        }
+
+    }
+
+
+    // MENAMPILKAN HASIL
+
+    function tampilkanHasil(event) {
+
+        event.preventDefault();
+
+        const nama = document.getElementById("nama").value.trim();
+
+        const email = document.getElementById("email").value.trim();
+
+        if (nama === "" || email === "") {
+
+            alert("Silakan lengkapi nama dan email!");
+            return;
+
+        }
+
+        let skor = {
+            visual: 0,
+            auditory: 0,
+            kinesthetic: 0
+        };
+
+        jawabanPengguna.forEach(function(jawaban) {
+
+            if (jawaban === 0) {
+                skor.visual++;
+            }
+
+            else if (jawaban === 1) {
+                skor.auditory++;
+            }
+
+            else if (jawaban === 2) {
+                skor.kinesthetic++;
+            }
+
+        });
+
+        // MENAMPILKAN SKOR
+
+        document.getElementById("skorVisual").textContent =
+            skor.visual + " poin";
+
+        document.getElementById("skorAuditory").textContent =
+            skor.auditory + " poin";
+
+        document.getElementById("skorKinesthetic").textContent =
+            skor.kinesthetic + " poin";
+
+        // PROGRESS SKOR
+
+        document.getElementById("barVisual").style.width =
+            (skor.visual / daftarSoal.length * 100) + "%";
+
+        document.getElementById("barAuditory").style.width =
+            (skor.auditory / daftarSoal.length * 100) + "%";
+
+        document.getElementById("barKinesthetic").style.width =
+            (skor.kinesthetic / daftarSoal.length * 100) + "%";
+
+        // MENENTUKAN HASIL TERTINGGI
+
+        const skorTertinggi = Math.max(
+            skor.visual,
+            skor.auditory,
+            skor.kinesthetic
+        );
+
+        const hasilTeratas = [];
+
+        if (skor.visual === skorTertinggi) {
+            hasilTeratas.push("Visual");
+        }
+
+        if (skor.auditory === skorTertinggi) {
+            hasilTeratas.push("Auditory");
+        }
+
+        if (skor.kinesthetic === skorTertinggi) {
+            hasilTeratas.push("Kinesthetic");
+        }
+
+        document.getElementById("salamHasil").textContent =
+            "Halo, " + nama + "! Berikut hasil kuis kamu.";
+
+        document.getElementById("jenisBelajar").textContent =
+            hasilTeratas.join(" + ");
+
+        // DESKRIPSI HASIL
+
+        let deskripsi = "";
+
+        if (hasilTeratas.length > 1) {
+
+            deskripsi =
+                "Kamu memiliki kecenderungan yang seimbang pada beberapa cara belajar. " +
+                "Kamu bisa mencoba menggabungkan beberapa metode belajar.";
+
+        } else if (hasilTeratas[0] === "Visual") {
+
+            deskripsi =
+                "Kamu cenderung lebih nyaman memahami informasi melalui tampilan visual.";
+
+        } else if (hasilTeratas[0] === "Auditory") {
+
+            deskripsi =
+                "Kamu cenderung lebih nyaman memahami informasi melalui suara dan penjelasan.";
+
+        } else {
+
+            deskripsi =
+                "Kamu cenderung lebih nyaman memahami informasi melalui praktik dan pengalaman langsung.";
+
+        }
+
+        document.getElementById("deskripsiHasil").textContent = deskripsi;
+
+        // TIPS BELAJAR
+
+        const tips = document.getElementById("daftarTips");
+
+        tips.innerHTML = "";
+
+        const daftarTips = {
+
+            Visual: [
+                "Gunakan mind map, diagram, dan gambar untuk merangkum materi.",
+                "Beri warna berbeda pada catatan untuk membedakan informasi penting.",
+                "Manfaatkan video pembelajaran dan infografis."
+            ],
+
+            Auditory: [
+                "Cobalah membaca materi dengan suara.",
+                "Diskusikan materi dengan teman.",
+                "Gunakan rekaman suara atau penjelasan lisan untuk mengulang pelajaran."
+            ],
+
+            Kinesthetic: [
+                "Perbanyak latihan dan praktik langsung.",
+                "Gunakan simulasi atau proyek sederhana.",
+                "Hubungkan materi dengan aktivitas dan pengalaman sehari-hari."
+            ]
+
+        };
+
+        if (hasilTeratas.length > 1) {
+
+            hasilTeratas.forEach(function(jenis) {
+
+                daftarTips[jenis].forEach(function(teks) {
+
+                    const item = document.createElement("li");
+
+                    item.textContent = teks;
+
+                    tips.appendChild(item);
+
+                });
+
+            });
+
+        } else {
+
+            daftarTips[hasilTeratas[0]].forEach(function(teks) {
+
+                const item = document.createElement("li");
+
+                item.textContent = teks;
+
+                tips.appendChild(item);
+
+            });
+
+        }
+
+        pindahHalaman("halamanHasil");
+
+    }
+
+
+    // MENGULANG KUIS
+
+    function ulangKuis() {
+
+        document.getElementById("formIdentitas").reset();
+
+        mulaiKuis();
+
+    }
+
+</script>
+
+</body>
+</html>
